@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <title>Weekly plan — Classwise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% set active_page = "planner" %}
+  {% include "_header.html" %}
+  <main>
+    <section class="inner-hero planner-hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR WEEK, YOUR PACE</div>
+      <h1>A plan that leaves<br><em>room to breathe.</em></h1>
+      <p>Choose a few small actions for the week. Check them off as you go—your plan stays in this browser, and you can change it anytime.</p>
+      <a class="hero-link" href="#planner">Build a gentle routine <span aria-hidden="true">↓</span></a>
+      <div class="inner-hero-decoration" aria-hidden="true">↗</div>
+    </section>
+
+    <section class="content-section planner-section" id="planner">
+      <div class="planner-top">
+        <div class="content-heading">
+          <div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL CHECKLIST</div>
+          <h2>Progress, <em>not perfection.</em></h2>
+          <p>Pick the habits you want to try. These are suggestions, not rules—edit the plan to fit your schedule.</p>
+        </div>
+        <button class="reset-button" type="button" id="reset-plan">Reset checklist</button>
+      </div>
+      <div class="progress-card" aria-live="polite">
+        <div class="progress-text"><span id="progress-count">0 of 21 actions done</span><b id="progress-percent">0%</b></div>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+        <p>Every small step counts. Missed a day? Just start again when you’re ready.</p>
+      </div>
+      <div class="planner-grid" id="planner-list">
+        {% set days = [
+          ("Monday", "Set an intention for the week", "Review one class note for 20 minutes", "Write down one question to ask"),
+          ("Tuesday", "Attend class or review the lesson", "Try five practice questions", "Take a short screen-free break"),
+          ("Wednesday", "Review one tricky topic", "Explain a concept in your own words", "Check upcoming deadlines"),
+          ("Thursday", "Finish one assignment step", "Practice a skill for 20 minutes", "Ask someone for help if stuck"),
+          ("Friday", "Review what you learned this week", "Celebrate one thing you improved", "Choose one priority for next week"),
+          ("Saturday", "Catch up gently if needed", "Do something you enjoy away from study", "Make time to rest"),
+          ("Sunday", "Prepare materials for the week", "Set one realistic learning goal", "Get ready for a good night's sleep")
+        ] %}
+        {% for day, task_one, task_two, task_three in days %}
+        {% set day_index = loop.index0 %}
+        <article class="day-card">
+          <div class="day-heading"><span>{{ "%02d"|format(loop.index) }}</span><h3>{{ day }}</h3></div>
+          <div class="day-tasks">
+            {% for task in [task_one, task_two, task_three] %}
+            <label class="task-row">
+              <input type="checkbox" class="planner-check" data-task="{{ day_index }}-{{ loop.index0 }}">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span>{{ task }}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="planner-note"><span>✦</span><p><b>Make it yours.</b> This planner is saved only in your current browser using local storage. It doesn’t create an account or send your checklist to a server.</p></div>
+    </section>
+    <section class="next-step-banner">
+      <div><span class="guide-number">A SUPPORTIVE START</span><h2>Progress can include taking a break.</h2><p>Explore simple ways to support your wellbeing alongside your studies.</p></div>
+      <a class="dark-button" href="{{ url_for('wellbeing') }}">Visit wellbeing guide <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="footer">
+    <a class="brand footer-brand" href="/"><span class="brand-mark">c.</span><span>classwise<span class="brand-dot">.</span></span></a>
+    <p>Every learner has room to grow.</p>
+    <span class="footer-meta">A student project · Made for learning</span>
+  </footer>
+  <script src="{{ url_for('static', filename='planner.js') }}" defer></script>
+</body>
+</html>

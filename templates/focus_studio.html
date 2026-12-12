@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <title>Focus studio — Classwise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% set active_page = "focus" %}
+  {% include "_header.html" %}
+  <main>
+    <section class="inner-hero focus-hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A QUIETER SPACE TO BEGIN</div>
+      <h1>One thing at a time.<br><em>You’ve got this.</em></h1>
+      <p>Pick one small task, set a gentle timer, and give it your attention. You can pause or stop whenever you need.</p>
+      <a class="hero-link" href="#focus-timer">Start a focus session <span aria-hidden="true">↓</span></a>
+      <div class="inner-hero-decoration" aria-hidden="true">◷</div>
+    </section>
+
+    <section class="focus-section" id="focus-timer">
+      <div class="focus-intro">
+        <div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL FOCUS SPACE</div>
+        <h2>Small steps make<br><em>real momentum.</em></h2>
+        <p>Choose a task that feels doable. This timer runs in your browser; your task and session count aren’t sent to the server.</p>
+        <div class="focus-session-count"><span class="focus-count-icon">✳</span><span><b id="session-count">0</b><small>focus sessions completed in this browser</small></span></div>
+      </div>
+
+      <section class="timer-card" aria-label="Focus timer">
+        <div class="timer-card-top">
+          <div class="timer-mode"><span class="timer-mode-dot" id="mode-dot"></span><span id="mode-label">FOCUS TIME</span></div>
+          <div class="timer-ready" id="timer-status" role="status" aria-live="polite">Ready when you are</div>
+        </div>
+
+        <label class="focus-task-label" for="focus-task">WHAT WOULD YOU LIKE TO WORK ON?</label>
+        <input class="focus-task-input" id="focus-task" type="text" maxlength="80" placeholder="e.g. Review my biology notes">
+        <div class="focus-task-preview" id="focus-task-preview">Your next small win</div>
+
+        <div class="timer-display" role="timer" aria-label="25 minutes 00 seconds remaining">
+          <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="timer-ring-bg" cx="110" cy="110" r="96"></circle>
+            <circle class="timer-ring-progress" id="timer-ring-progress" cx="110" cy="110" r="96"></circle>
+          </svg>
+          <div class="timer-time"><span id="timer-minutes">25</span><i>:</i><span id="timer-seconds">00</span><small id="timer-caption">MINUTES</small></div>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" class="timer-button timer-primary" id="timer-start">Start focus</button>
+          <button type="button" class="timer-button timer-secondary" id="timer-pause" disabled>Pause</button>
+          <button type="button" class="timer-reset" id="timer-reset" aria-label="Reset timer">↺</button>
+        </div>
+
+        <div class="timer-settings">
+          <label>Focus length <span><input id="focus-length" type="number" min="1" max="120" value="25"> min</span></label>
+          <span class="settings-divider" aria-hidden="true"></span>
+          <label>Break length <span><input id="break-length" type="number" min="1" max="30" value="5"> min</span></label>
+        </div>
+      </section>
+    </section>
+
+    <section class="focus-tips">
+      <div class="focus-tip-heading">
+        <div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> A FEW GENTLE PROMPTS</div>
+        <h2>Make the time <em>your own.</em></h2>
+      </div>
+      <div class="focus-tip-grid">
+        <article class="focus-tip-card"><span>01</span><h3>Make it specific</h3><p>Choose one small outcome, like answering three questions or outlining one paragraph.</p></article>
+        <article class="focus-tip-card"><span>02</span><h3>Keep it flexible</h3><p>Shorter sessions are okay. Pause, adjust the timer, or stop when you need to.</p></article>
+        <article class="focus-tip-card"><span>03</span><h3>Take a real break</h3><p>Stretch, get water, or step away from your screen. Rest is part of focused work.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <a class="brand footer-brand" href="/"><span class="brand-mark">c.</span><span>classwise<span class="brand-dot">.</span></span></a>
+    <p>Every learner has room to grow.</p>
+    <span class="footer-meta">A student project · Made for learning</span>
+  </footer>
+  <script src="{{ url_for('static', filename='focus.js') }}" defer></script>
+</body>
+</html>

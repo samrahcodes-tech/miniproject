@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <title>Wellbeing — Classwise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% set active_page = "wellbeing" %}
+  {% include "_header.html" %}
+  <main>
+    <section class="inner-hero wellbeing-hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE WHOLE YOU MATTERS</div>
+      <h1>Learning works<br><em>better in balance.</em></h1>
+      <p>Your wellbeing matters more than any grade or prediction. A healthy study routine makes room for rest, connection, and asking for support.</p>
+      <a class="hero-link" href="#wellbeing">Explore gentle reminders <span aria-hidden="true">↓</span></a>
+      <div class="inner-hero-decoration" aria-hidden="true">♡</div>
+    </section>
+
+    <section class="content-section" id="wellbeing">
+      <div class="content-heading">
+        <div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> GENTLE REMINDERS</div>
+        <h2>You’re a person, <em>not a score.</em></h2>
+        <p>These ideas are optional starting points. Adjust them to your needs, circumstances, and the guidance of people you trust.</p>
+      </div>
+      <div class="wellbeing-grid">
+        <article class="wellbeing-card">
+          <div class="wellbeing-symbol">01</div>
+          <h3>Take real breaks</h3>
+          <p>Stand up, stretch, get a drink, or look away from your screen between study blocks. Rest is part of a sustainable routine.</p>
+        </article>
+        <article class="wellbeing-card">
+          <div class="wellbeing-symbol">02</div>
+          <h3>Protect your sleep</h3>
+          <p>Where possible, keep a consistent wind-down routine. If sleep is difficult or affecting daily life, consider talking with a trusted adult or health professional.</p>
+        </article>
+        <article class="wellbeing-card">
+          <div class="wellbeing-symbol">03</div>
+          <h3>Be kind to yourself</h3>
+          <p>A difficult result is information about one moment, not a definition of who you are. Notice what you can try next.</p>
+        </article>
+        <article class="wellbeing-card">
+          <div class="wellbeing-symbol">04</div>
+          <h3>Stay connected</h3>
+          <p>Make room for friends, family, hobbies, and activities that help you feel supported and like yourself.</p>
+        </article>
+        <article class="wellbeing-card">
+          <div class="wellbeing-symbol">05</div>
+          <h3>Ask for support early</h3>
+          <p>If school feels overwhelming, speak with a teacher, counselor, family member, or another trusted person. You don’t have to figure it out alone.</p>
+        </article>
+        <article class="wellbeing-card">
+          <div class="wellbeing-symbol">06</div>
+          <h3>Set a doable pace</h3>
+          <p>Choose one manageable priority and build from there. Your schedule and energy can change from day to day.</p>
+        </article>
+      </div>
+      <div class="support-panel">
+        <span class="support-icon" aria-hidden="true">✦</span>
+        <div><h3>Need help right now?</h3><p>Talk to a trusted adult, school counselor, or local support service. If you feel in immediate danger, contact your local emergency services.</p></div>
+      </div>
+      <div class="page-cta">
+        <div><span class="guide-number">WHEN YOU’RE READY</span><h3>Choose one small next step.</h3></div>
+        <a class="dark-button" href="{{ url_for('weekly_plan') }}">Make a weekly plan <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <a class="brand footer-brand" href="/"><span class="brand-mark">c.</span><span>classwise<span class="brand-dot">.</span></span></a>
+    <p>Every learner has room to grow.</p>
+    <span class="footer-meta">A student project · Made for learning</span>
+  </footer>
+</body>
+</html>

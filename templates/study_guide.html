@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <title>Study guide — Classwise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% set active_page = "study" %}
+  {% include "_header.html" %}
+  <main>
+    <section class="inner-hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR STUDY TOOLKIT</div>
+      <h1>Study with a little<br><em>more intention.</em></h1>
+      <p>Simple, flexible approaches to help you get started, stay focused, and remember what you learn. Try one at a time and keep what works for you.</p>
+      <a class="hero-link" href="#guide">Explore the guide <span aria-hidden="true">↓</span></a>
+      <div class="inner-hero-decoration" aria-hidden="true">✳</div>
+    </section>
+
+    <section class="content-section" id="guide">
+      <div class="content-heading">
+        <div class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> SMALL, PRACTICAL HABITS</div>
+        <h2>Make your next study session <em>count.</em></h2>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span class="guide-number">01 / GET STARTED</span>
+          <h3>Choose one clear goal</h3>
+          <p>Turn “study science” into something specific, like “review one topic and answer five practice questions.”</p>
+          <div class="guide-tip"><b>Try this</b><span>Write your goal before opening your books.</span></div>
+        </article>
+        <article class="guide-card">
+          <span class="guide-number">02 / STAY FOCUSED</span>
+          <h3>Work in short blocks</h3>
+          <p>Try 25 minutes of focused work followed by a short break, or choose another rhythm that feels manageable.</p>
+          <div class="guide-tip"><b>Try this</b><span>Put one distraction out of reach for a block.</span></div>
+        </article>
+        <article class="guide-card">
+          <span class="guide-number">03 / REMEMBER MORE</span>
+          <h3>Recall, don’t just reread</h3>
+          <p>Close your notes and explain the idea in your own words. Then check what you missed and try again.</p>
+          <div class="guide-tip"><b>Try this</b><span>Make a few questions from today’s lesson.</span></div>
+        </article>
+        <article class="guide-card">
+          <span class="guide-number">04 / BUILD SKILL</span>
+          <h3>Practice a little, often</h3>
+          <p>Spread practice across several days when possible. Mix examples and revisit mistakes without judging yourself.</p>
+          <div class="guide-tip"><b>Try this</b><span>Redo one problem you found tricky.</span></div>
+        </article>
+        <article class="guide-card">
+          <span class="guide-number">05 / KEEP ON TRACK</span>
+          <h3>Break work into steps</h3>
+          <p>Note deadlines, estimate the first small step, and start early enough to ask for help if you need it.</p>
+          <div class="guide-tip"><b>Try this</b><span>Plan just the next 20 minutes.</span></div>
+        </article>
+        <article class="guide-card">
+          <span class="guide-number">06 / LEARN TOGETHER</span>
+          <h3>Ask specific questions</h3>
+          <p>Tell a teacher, classmate, or tutor what you tried and where you got stuck. Asking is part of learning.</p>
+          <div class="guide-tip"><b>Try this</b><span>Bring one question to your next class.</span></div>
+        </article>
+      </div>
+      <div class="page-cta">
+        <div><span class="guide-number">READY WHEN YOU ARE</span><h3>Give your week a gentle structure.</h3></div>
+        <a class="dark-button" href="{{ url_for('weekly_plan') }}">Open weekly planner <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <a class="brand footer-brand" href="/"><span class="brand-mark">c.</span><span>classwise<span class="brand-dot">.</span></span></a>
+    <p>Every learner has room to grow.</p>
+    <span class="footer-meta">A student project · Made for learning</span>
+  </footer>
+</body>
+</html>
